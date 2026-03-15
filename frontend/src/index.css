@@ -1,0 +1,28 @@
+:root {
+  --color-bg: #0f0f1a;
+  --color-card: #1a1a2e;
+  --color-border: #2a2a45;
+  --color-accent: #e94560;
+  --color-text: #eaeaea;
+  --color-text-secondary: #8888aa;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}
