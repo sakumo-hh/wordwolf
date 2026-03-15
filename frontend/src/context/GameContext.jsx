@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useRef, useState } from 'react'
+import { WS_BASE_URL } from '../config'
 
 const GameContext = createContext(null)
 
@@ -20,8 +21,8 @@ export function GameProvider({ children }) {
   const wsRef = useRef(null)
 
   const connect = useCallback((code, pid) => {
-    const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
-    const ws = new WebSocket(`${protocol}://${window.location.host}/ws/${code}/${pid}`)
+    const base = WS_BASE_URL || `${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${window.location.host}`
+    const ws = new WebSocket(`${base}/ws/${code}/${pid}`)
 
     ws.onmessage = (e) => {
       const msg = JSON.parse(e.data)

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGame } from '../context/GameContext'
+import { API_BASE_URL } from '../config'
 import styles from './TopPage.module.css'
 
 export default function TopPage() {
@@ -19,7 +20,7 @@ export default function TopPage() {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch('/api/rooms', {
+      const res = await fetch(`${API_BASE_URL}/api/rooms`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ player_name: name.trim() }),
@@ -44,7 +45,7 @@ export default function TopPage() {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch(`/api/rooms/${code.trim().toUpperCase()}/join`, {
+      const res = await fetch(`${API_BASE_URL}/api/rooms/${code.trim().toUpperCase()}/join`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ player_name: name.trim() }),
