@@ -25,4 +25,4 @@ app.include_router(ws.router)
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok"}
+    return {"status": "ok", "allowed_origins": allowed_origins}
